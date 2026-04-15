@@ -1,0 +1,23 @@
+{
+  "name": "pivot",
+  "private": true,
+  "packageManager": "npm@11.11.0",
+  "workspaces": [
+    "admin",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev:admin": "npm --workspace @pivot/admin run dev",
+    "dev:chat": "npm --workspace @pivot/chat-web run dev",
+    "dev:training": "npm --workspace @pivot/training-web run dev",
+    "dev:agent": "npm --workspace @pivot/agent-workspace run dev",
+    "dev:customer-service": "npm --workspace @pivot/customer-service-agent run dev",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "lint": "npm run lint --workspaces --if-present"
+  },
+  "overrides": {
+    "next": {
+      "postcss": "^8.5.10"
+    }
+  }
+}
