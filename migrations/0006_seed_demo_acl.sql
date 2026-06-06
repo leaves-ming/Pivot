@@ -1,0 +1,46 @@
+INSERT INTO sys_resource_permission (
+    id,
+    tenant_id,
+    resource_type,
+    resource_id,
+    subject_type,
+    subject_id,
+    permission,
+    effect,
+    inherited
+)
+VALUES
+    (
+        '00000000-0000-0000-0000-000000010001',
+        '00000000-0000-0000-0000-000000000101',
+        'ai_dataset',
+        '00000000-0000-0000-0000-000000006101',
+        'role',
+        '00000000-0000-0000-0000-000000001101',
+        'read',
+        'allow',
+        false
+    ),
+    (
+        '00000000-0000-0000-0000-000000010002',
+        '00000000-0000-0000-0000-000000000101',
+        'ai_dataset',
+        '00000000-0000-0000-0000-000000006101',
+        'role',
+        '00000000-0000-0000-0000-000000001101',
+        'manage',
+        'allow',
+        false
+    ),
+    (
+        '00000000-0000-0000-0000-000000010003',
+        '00000000-0000-0000-0000-000000000101',
+        'ai_dataset',
+        '00000000-0000-0000-0000-000000006101',
+        'role',
+        '00000000-0000-0000-0000-000000001103',
+        'read',
+        'allow',
+        false
+    )
+ON CONFLICT (tenant_id, resource_type, resource_id, subject_type, subject_id, permission) DO NOTHING;
