@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  quality-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install frontend dependencies
+        run: npm ci
+      - name: Local CI gate
+        run: make ci-gate
+      - name: Detect eval-sensitive changes
+        run: python3 scripts/eval_ci_guard.py
+      - name: Eval smoke for prompt parser chunk and model route changes
+        if: ${{ hashFiles('.pivot/eval-required') != '' }}
+        run: make eval-system-smoke
