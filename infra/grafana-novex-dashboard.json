@@ -1,0 +1,93 @@
+{
+  "title": "Pivot Production Overview",
+  "schemaVersion": 39,
+  "version": 2,
+  "tags": ["pivot", "ai-runtime"],
+  "panels": [
+    {
+      "type": "stat",
+      "title": "AI Runs",
+      "targets": [{ "expr": "pivot_ai_runs_total" }]
+    },
+    {
+      "type": "stat",
+      "title": "Failed Runs",
+      "targets": [{ "expr": "pivot_ai_runs_failed_total" }]
+    },
+    {
+      "type": "stat",
+      "title": "Run Error Rate",
+      "targets": [{ "expr": "pivot_ai_runs_error_rate" }]
+    },
+    {
+      "type": "stat",
+      "title": "Tool Calls",
+      "targets": [{ "expr": "pivot_tool_calls_total" }]
+    },
+    {
+      "type": "stat",
+      "title": "Eval Runs",
+      "targets": [{ "expr": "pivot_eval_runs_total" }]
+    },
+    {
+      "type": "stat",
+      "title": "Queued Jobs",
+      "targets": [{ "expr": "pivot_jobs_queued_total" }]
+    },
+    {
+      "type": "stat",
+      "title": "Parser Backlog",
+      "targets": [{ "expr": "pivot_parser_jobs_active_total" }]
+    },
+    {
+      "type": "stat",
+      "title": "Model Usage Rows",
+      "targets": [{ "expr": "pivot_model_usage_total" }]
+    },
+    {
+      "type": "stat",
+      "title": "Model Cost 24h",
+      "targets": [{ "expr": "pivot_model_cost_daily_usd" }]
+    },
+    {
+      "type": "timeseries",
+      "title": "P95 Latency Targets",
+      "targets": [{ "expr": "pivot_performance_baseline_target_p95_ms" }]
+    },
+    {
+      "type": "timeseries",
+      "title": "P95 Latency Last Measured",
+      "targets": [{ "expr": "pivot_performance_baseline_last_p95_ms" }]
+    },
+    {
+      "type": "stat",
+      "title": "Open Model Breakers",
+      "targets": [{ "expr": "pivot_model_route_circuit_breakers_open_total" }]
+    },
+    {
+      "type": "stat",
+      "title": "Open Model Ops Alerts",
+      "targets": [{ "expr": "pivot_model_ops_alerts_open_total" }]
+    },
+    {
+      "type": "stat",
+      "title": "Critical Model Ops Alerts",
+      "targets": [{ "expr": "pivot_model_ops_alerts_critical_open_total" }]
+    },
+    {
+      "type": "stat",
+      "title": "Failed Alert Deliveries",
+      "targets": [{ "expr": "pivot_alert_deliveries_failed_total" }]
+    },
+    {
+      "type": "stat",
+      "title": "Active Rollouts",
+      "targets": [{ "expr": "pivot_rollout_policies_active_total" }]
+    },
+    {
+      "type": "stat",
+      "title": "Paused Rollouts",
+      "targets": [{ "expr": "pivot_rollout_policies_paused_total" }]
+    }
+  ]
+}
