@@ -1,0 +1,233 @@
+{
+  "envelopes": {
+    "success": {
+      "required_keys": ["data"]
+    },
+    "error": {
+      "required_keys": ["error"],
+      "error_required_keys": ["code", "message"]
+    }
+  },
+  "headers": {
+    "request_id": "x-request-id",
+    "tenant": "x-pivot-tenant-id",
+    "user": "x-pivot-user-id",
+    "roles": "x-pivot-role-codes"
+  },
+  "python_foundation_routes": [
+    {
+      "method": "GET",
+      "path": "/health",
+      "expected_shape": {
+        "data": {
+          "database": "str",
+          "env": "str",
+          "service": "str",
+          "status": "str",
+          "version": "str"
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/system/health",
+      "expected_shape": {
+        "data": {
+          "components": "array",
+          "database": "str",
+          "environment": "str",
+          "metrics_enabled": "bool",
+          "otel": "str",
+          "provider": "str",
+          "rabbitmq": "str",
+          "service": "str",
+          "status": "str",
+          "version": "str",
+          "worker": "str"
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/context",
+      "expected_shape": {
+        "data": {
+          "role_codes": "array",
+          "tenant_header": "str",
+          "tenant_id": "str",
+          "user_header": "str",
+          "user_id": "str"
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/version",
+      "expected_shape": {
+        "data": {
+          "foundation_modules": "array",
+          "service": "str",
+          "version": "str"
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/ai/foundation/modules",
+      "expected_shape": {
+        "data": "array"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/ai/runs/mock",
+      "expected_shape": {
+        "data": {
+          "events": "array",
+          "id": "str",
+          "run_type": "str",
+          "status": "str",
+          "steps": "array",
+          "tenant_id": "str"
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/ai/models/route-preview",
+      "expected_shape": {
+        "data": {
+          "kind": "str",
+          "task": "str",
+          "tenant": {
+            "roles": "array",
+            "tenant_id": "str",
+            "user_id": "str"
+          }
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/production/readiness",
+      "expected_shape": {
+        "data": {
+          "alert_deliveries": "array",
+          "backup_policies": "array",
+          "checks": "array",
+          "deployment_profiles": "array",
+          "environment": "str",
+          "model_circuit_breakers": "array",
+          "model_ops_alerts": "array",
+          "observability_rules": "array",
+          "performance_baselines": "array",
+          "restore_drills": "array",
+          "retention_policies": "array",
+          "rollout_policies": "array",
+          "security_policies": "array",
+          "soak_runs": "array",
+          "status": "str"
+        }
+      }
+    }
+  ],
+  "frontend_route_coverage": [
+    {
+      "owner": "admin",
+      "source": "admin/src/api/production.ts",
+      "method": "GET",
+      "path": "/api/admin/production/readiness"
+    },
+    {
+      "owner": "admin",
+      "source": "admin/src/api/production.ts",
+      "method": "GET",
+      "path": "/api/admin/production/config-export"
+    },
+    {
+      "owner": "admin",
+      "source": "admin/src/api/agents.ts",
+      "method": "GET",
+      "path": "/api/admin/agents/runs"
+    },
+    {
+      "owner": "admin",
+      "source": "admin/src/api/agents.ts",
+      "method": "GET",
+      "path": "/api/admin/agents/provider-call-leases"
+    },
+    {
+      "owner": "admin",
+      "source": "admin/src/api/delivery.ts",
+      "method": "GET",
+      "path": "/api/admin/delivery/templates"
+    },
+    {
+      "owner": "admin",
+      "source": "admin/src/api/delivery.ts",
+      "method": "POST",
+      "path": "/api/admin/delivery/templates/{template_id}/apply"
+    },
+    {
+      "owner": "admin",
+      "source": "admin/src/api/evals.ts",
+      "method": "GET",
+      "path": "/api/admin/evals/datasets"
+    },
+    {
+      "owner": "admin",
+      "source": "admin/src/api/knowledge.ts",
+      "method": "GET",
+      "path": "/api/admin/knowledge/datasets"
+    },
+    {
+      "owner": "admin",
+      "source": "admin/src/api/models.ts",
+      "method": "GET",
+      "path": "/api/admin/models/providers"
+    },
+    {
+      "owner": "admin",
+      "source": "admin/src/api/tools.ts",
+      "method": "GET",
+      "path": "/api/admin/tools"
+    },
+    {
+      "owner": "training-web",
+      "source": "apps/training-web/app/api-client.ts",
+      "method": "GET",
+      "path": "/api/training/app"
+    },
+    {
+      "owner": "training-web",
+      "source": "apps/training-web/app/api-client.ts",
+      "method": "POST",
+      "path": "/api/training/tasks/{task_id}/ask"
+    },
+    {
+      "owner": "training-web",
+      "source": "apps/training-web/app/api-client.ts",
+      "method": "POST",
+      "path": "/api/training/quiz-attempts/{attempt_id}/submit"
+    },
+    {
+      "owner": "agent-workspace",
+      "source": "apps/agent-workspace/app/api-client.ts",
+      "method": "GET",
+      "path": "/api/agent/runs"
+    },
+    {
+      "owner": "agent-workspace",
+      "source": "apps/agent-workspace/app/api-client.ts",
+      "method": "POST",
+      "path": "/api/admin/agents/runs/{agent_run_id}/resume"
+    },
+    {
+      "owner": "customer-service-agent",
+      "source": "apps/customer-service-agent/app/page.tsx",
+      "method": "POST",
+      "path": "/api/agent/runs"
+    }
+  ]
+}
+
