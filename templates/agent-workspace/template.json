@@ -1,0 +1,147 @@
+{
+  "schema_version": "delivery.template.v1",
+  "category": "agent",
+  "code": "agent-workspace",
+  "name": "Agent Workspace",
+  "version": "0.1.0",
+  "tenant": {
+    "metadata": {
+      "delivery_template": "agent-workspace"
+    }
+  },
+  "branding": {
+    "product_name": "Agent Workspace",
+    "accent": "#255f95"
+  },
+  "roles": [
+    {
+      "code": "customer_admin",
+      "name": "Customer Admin",
+      "permissions": [
+        "ai:dashboard:view",
+        "ai:agents:manage",
+        "ai:tools:manage",
+        "ai:runs:view",
+        "ai:delivery:manage"
+      ]
+    },
+    {
+      "code": "agent_operator",
+      "name": "Agent Operator",
+      "permissions": [
+        "ai:agents:run",
+        "ai:runs:view",
+        "ai:tools:execute"
+      ]
+    }
+  ],
+  "menus": [
+    "agent.runs",
+    "agent.approvals",
+    "agent.traces"
+  ],
+  "apps": [
+    {
+      "code": "agent-workspace",
+      "name": "Agent Workspace",
+      "type": "agent_workspace",
+      "entry_url": "/agent",
+      "visible_roles": [
+        "customer_admin",
+        "agent_operator"
+      ]
+    }
+  ],
+  "model_routes": [
+    {
+      "task": "agent.react",
+      "model_kind": "llm",
+      "required": false
+    }
+  ],
+  "prompts": [
+    {
+      "code": "agent.system",
+      "version": "v1",
+      "text": "Plan, call approved tools, and keep a full trace."
+    }
+  ],
+  "skills": [],
+  "tools": [
+    {
+      "code": "mock_echo",
+      "name": "Mock Echo",
+      "tool_type": "function",
+      "permission_code": "ai:tools:execute",
+      "risk_level": "low",
+      "approval_policy": {
+        "mode": "auto"
+      }
+    },
+    {
+      "code": "github_repo_search",
+      "name": "GitHub Repo Search",
+      "tool_type": "connector",
+      "permission_code": "ai:tool:github_repo_search",
+      "risk_level": "low",
+      "approval_policy": {
+        "mode": "auto"
+      }
+    },
+    {
+      "code": "github_read_file",
+      "name": "GitHub Read File",
+      "tool_type": "connector",
+      "permission_code": "ai:tool:github_read_file",
+      "risk_level": "low",
+      "approval_policy": {
+        "mode": "auto"
+      }
+    }
+  ],
+  "connectors": [
+    {
+      "code": "github_connector",
+      "provider": "github",
+      "auth_type": "user_token"
+    }
+  ],
+  "plugins": [],
+  "triggers": [],
+  "eval_sets": [
+    {
+      "code": "agent_smoke",
+      "name": "Agent Smoke Eval",
+      "cases": [
+        {
+          "case_type": "react",
+          "input": {
+            "observed_steps": 2
+          },
+          "expected": {
+            "max_steps": 5,
+            "task_success": true
+          }
+        }
+      ]
+    }
+  ],
+  "frontend": {
+    "workspace": "apps/agent-workspace",
+    "routes": [
+      "/"
+    ]
+  },
+  "smoke_checks": [
+    "roles_exist",
+    "menus_configured",
+    "permissions_configured",
+    "tool_policy",
+    "connector_configured",
+    "app_entry_available",
+    "eval_cases_seeded"
+  ],
+  "manual_steps": [
+    "Bind GitHub or customer connector credentials before enabling real repository reads."
+  ]
+}

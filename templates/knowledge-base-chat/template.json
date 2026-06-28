@@ -1,0 +1,145 @@
+{
+  "schema_version": "delivery.template.v1",
+  "category": "knowledge",
+  "code": "knowledge-base-chat",
+  "name": "Knowledge Base Chat",
+  "version": "0.1.0",
+  "tenant": {
+    "metadata": {
+      "delivery_template": "knowledge-base-chat"
+    }
+  },
+  "branding": {
+    "product_name": "Knowledge Assistant",
+    "accent": "#1f7a4c"
+  },
+  "roles": [
+    {
+      "code": "customer_admin",
+      "name": "Customer Admin",
+      "permissions": [
+        "ai:dashboard:view",
+        "ai:apps:manage",
+        "ai:knowledge:manage",
+        "ai:evals:manage",
+        "ai:delivery:manage"
+      ]
+    },
+    {
+      "code": "knowledge_user",
+      "name": "Knowledge User",
+      "permissions": [
+        "ai:knowledge:read"
+      ]
+    }
+  ],
+  "menus": [
+    "knowledge.ask",
+    "knowledge.sources",
+    "knowledge.feedback"
+  ],
+  "apps": [
+    {
+      "code": "knowledge-chat",
+      "name": "Knowledge Chat",
+      "type": "knowledge",
+      "entry_url": "/chat",
+      "visible_roles": [
+        "customer_admin",
+        "knowledge_user"
+      ],
+      "default_dataset": "default_knowledge"
+    }
+  ],
+  "datasets": [
+    {
+      "code": "default_knowledge",
+      "name": "Default Knowledge Base",
+      "description": "Initial customer knowledge base.",
+      "visibility": "private",
+      "status": "draft"
+    }
+  ],
+  "model_routes": [
+    {
+      "task": "rag.answer",
+      "model_kind": "llm",
+      "required": true
+    },
+    {
+      "task": "rag.embedding",
+      "model_kind": "embedding",
+      "required": true
+    },
+    {
+      "task": "rag.rerank",
+      "model_kind": "rerank",
+      "required": false
+    }
+  ],
+  "prompts": [
+    {
+      "code": "knowledge.answer",
+      "version": "v1",
+      "text": "Answer only from approved knowledge context and return citations."
+    }
+  ],
+  "skills": [
+    {
+      "code": "knowledge_qa",
+      "name": "Knowledge QA",
+      "description": "Grounded knowledge Q&A."
+    }
+  ],
+  "tools": [
+    {
+      "code": "knowledge_retrieval",
+      "name": "Knowledge Retrieval",
+      "tool_type": "function",
+      "permission_code": "ai:knowledge:read",
+      "risk_level": "low",
+      "approval_policy": {
+        "mode": "auto"
+      }
+    }
+  ],
+  "connectors": [],
+  "plugins": [],
+  "triggers": [],
+  "eval_sets": [
+    {
+      "code": "knowledge_smoke",
+      "name": "Knowledge Smoke Eval",
+      "cases": [
+        {
+          "case_type": "rag_qa",
+          "input": {
+            "question": "What is in the knowledge base?"
+          },
+          "expected": {
+            "must_have_citation": true
+          }
+        }
+      ]
+    }
+  ],
+  "frontend": {
+    "workspace": "apps/chat-web",
+    "routes": [
+      "/"
+    ]
+  },
+  "smoke_checks": [
+    "roles_exist",
+    "menus_configured",
+    "permissions_configured",
+    "model_routes_configured",
+    "dataset_exists",
+    "knowledge_retrievable",
+    "app_entry_available",
+    "eval_cases_seeded"
+  ],
+  "manual_steps": [
+    "Upload customer source documents and run parser smoke before go-live."
+  ]
+}

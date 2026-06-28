@@ -1,0 +1,197 @@
+{
+  "schema_version": "delivery.template.v1",
+  "category": "training",
+  "code": "training-app",
+  "name": "AI Employee Training App",
+  "version": "0.2.0",
+  "branding": {
+    "product_name": "Employee Training",
+    "accent": "#1f7a4c"
+  },
+  "roles": [
+    {
+      "code": "customer_admin",
+      "permissions": [
+        "ai:dashboard:view",
+        "ai:apps:manage",
+        "ai:knowledge:manage",
+        "ai:skills:manage",
+        "ai:tools:manage",
+        "ai:evals:manage",
+        "ai:delivery:manage"
+      ]
+    },
+    {
+      "code": "training_manager",
+      "permissions": [
+        "training:records:view",
+        "ai:apps:manage"
+      ]
+    },
+    {
+      "code": "instructor",
+      "permissions": [
+        "ai:knowledge:read",
+        "training:quiz:answer"
+      ]
+    },
+    {
+      "code": "employee",
+      "permissions": [
+        "training:ask",
+        "training:quiz:answer",
+        "training:records:self"
+      ]
+    }
+  ],
+  "menus": [
+    "training.tasks",
+    "training.ask",
+    "training.quiz",
+    "training.records"
+  ],
+  "apps": [
+    {
+      "code": "training-demo",
+      "type": "training",
+      "entry_url": "/training",
+      "default_dataset": "training_default",
+      "visible_roles": [
+        "customer_admin",
+        "training_manager",
+        "instructor",
+        "employee"
+      ]
+    }
+  ],
+  "datasets": [
+    {
+      "code": "training_default",
+      "name": "Training Default Dataset",
+      "visibility": "private"
+    }
+  ],
+  "secrets": [
+    {
+      "key": "model.openai_compatible.api_key",
+      "scope": "tenant",
+      "configured": false,
+      "masked_value": "********"
+    },
+    {
+      "key": "connector.feishu.app_secret",
+      "scope": "tenant",
+      "configured": false,
+      "masked_value": "********"
+    }
+  ],
+  "identity_providers": [
+    {
+      "provider_type": "github",
+      "name": "GitHub SSO",
+      "client_id": "pivot-training-demo",
+      "allowed_domains": [
+        "example.com"
+      ],
+      "tenant_policy": {
+        "allowed_orgs": [],
+        "auto_grant_roles": [
+          "employee"
+        ]
+      }
+    }
+  ],
+  "knowledge_imports": [
+    {
+      "dataset_code": "training_default",
+      "dataset_name": "Training Default Dataset",
+      "title": "Customer training handbook",
+      "source_uri": "manual://training-handbook",
+      "description": "Initial customer training materials staged by delivery wizard."
+    }
+  ],
+  "model_routes": [
+    {
+      "task": "rag.answer",
+      "model_kind": "llm",
+      "required": true
+    },
+    {
+      "task": "rag.embedding",
+      "model_kind": "embedding",
+      "required": true
+    },
+    {
+      "task": "rag.rerank",
+      "model_kind": "rerank",
+      "required": false
+    }
+  ],
+  "skills": [
+    {
+      "code": "training_qa"
+    },
+    {
+      "code": "training_quiz_generation"
+    }
+  ],
+  "tools": [
+    {
+      "code": "knowledge_retrieval",
+      "risk_level": "low"
+    },
+    {
+      "code": "feishu_notify",
+      "risk_level": "high"
+    }
+  ],
+  "connectors": [
+    {
+      "code": "feishu_connector"
+    }
+  ],
+  "plugins": [
+    {
+      "code": "training-reminder-plugin"
+    }
+  ],
+  "triggers": [
+    {
+      "code": "webhook.training.reminder"
+    }
+  ],
+  "eval_sets": [
+    {
+      "code": "training_smoke"
+    }
+  ],
+  "frontend": {
+    "workspace": "apps/training-web",
+    "routes": [
+      "/",
+      "/tasks",
+      "/quiz",
+      "/records"
+    ]
+  },
+  "smoke_checks": [
+    "roles_exist",
+    "menus_configured",
+    "permissions_configured",
+    "model_routes_configured",
+    "dataset_exists",
+    "knowledge_retrievable",
+    "app_entry_available",
+    "skill_enabled",
+    "tool_policy",
+    "connector_configured",
+    "plugin_installed",
+    "trigger_enabled",
+    "eval_cases_seeded"
+  ],
+  "manual_steps": [
+    "Configure model and connector secrets.",
+    "Upload customer training materials.",
+    "Run eval-system-smoke before publishing."
+  ]
+}

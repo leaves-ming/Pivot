@@ -1,0 +1,103 @@
+{
+  "schema_version": "delivery.template.v1",
+  "category": "chat",
+  "code": "llm-chat",
+  "name": "LLM Chat",
+  "version": "0.1.0",
+  "tenant": {
+    "metadata": {
+      "delivery_template": "llm-chat"
+    }
+  },
+  "branding": {
+    "product_name": "Pivot Chat",
+    "accent": "#255f95"
+  },
+  "roles": [
+    {
+      "code": "customer_admin",
+      "name": "Customer Admin",
+      "permissions": [
+        "ai:dashboard:view",
+        "ai:apps:manage",
+        "ai:models:manage",
+        "ai:delivery:manage"
+      ]
+    },
+    {
+      "code": "chat_user",
+      "name": "Chat User",
+      "permissions": [
+        "ai:knowledge:read"
+      ]
+    }
+  ],
+  "menus": [
+    "chat.conversations",
+    "chat.history"
+  ],
+  "apps": [
+    {
+      "code": "llm-chat",
+      "name": "LLM Chat",
+      "type": "chat",
+      "entry_url": "/chat",
+      "visible_roles": [
+        "customer_admin",
+        "chat_user"
+      ]
+    }
+  ],
+  "model_routes": [
+    {
+      "task": "rag.answer",
+      "model_kind": "llm",
+      "required": true
+    }
+  ],
+  "prompts": [
+    {
+      "code": "chat.default",
+      "version": "v1",
+      "text": "Answer clearly and cite sources when context is present."
+    }
+  ],
+  "skills": [],
+  "tools": [],
+  "connectors": [],
+  "plugins": [],
+  "triggers": [],
+  "eval_sets": [
+    {
+      "code": "chat_smoke",
+      "name": "Chat Smoke Eval",
+      "cases": [
+        {
+          "case_type": "intent",
+          "input": {
+            "input": "hello"
+          },
+          "expected": {
+            "intent": "chat"
+          }
+        }
+      ]
+    }
+  ],
+  "frontend": {
+    "workspace": "apps/chat-web",
+    "routes": [
+      "/"
+    ]
+  },
+  "smoke_checks": [
+    "roles_exist",
+    "menus_configured",
+    "permissions_configured",
+    "model_routes_configured",
+    "frontend_entry_available"
+  ],
+  "manual_steps": [
+    "Configure production LLM provider credentials before customer handoff."
+  ]
+}
